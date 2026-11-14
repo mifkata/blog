@@ -8,7 +8,7 @@ Before saying done or stopping: every bead this session claimed is closed or han
 
 ## Reads (bd)
 
-- `bd ready` — unblocked work · `bd list --status in_progress` — work in flight · `bd show <id>` — acceptance, notes, deps, lease
+- `bd ready` — unblocked work · `bd list --status in_progress` — claimed work in flight · `bd list --label running --all -n 0` — a dispatcher's reviews, merges and landings in flight · `bd show <id>` — acceptance, notes, deps, lease
 - `bd blocked` · `bd dep list <id>` · `bd human list` — open questions for the user · `bd memories <keyword>` · `bd search <query>`
 - `--json` when parsing
 
@@ -32,7 +32,7 @@ Priority `0`–`4` (0 critical, 4 backlog), never words. Every write in this tab
 
 ## Rules
 
-- An `in_progress` bead this session did not claim is another session's, even under the same actor name: never work it.
+- An `in_progress` bead this session did not claim is another session's, even under the same actor name: never work it; a bead labeled `running` likewise, unless this session is the helper running that step.
 - Never widen a bead's scope silently; never close unverified work.
 - No git commit, push, `bd sync` or Dolt push unless the user or repo grants it; never `bd init`, `bd edit`, `bd delete`, or a raw `bd create`/`update`/`close`.
 - A factory section in `AGENTS.md` governs routed items.
