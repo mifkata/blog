@@ -1,0 +1,130 @@
+---
+title: Introduction to Agentic Software Factories
+description: A deeper look into what AI software factories are - origin, types of factories, difficulty of implementation and personal thoughts
+synopsis: >-
+  Software development with agents has been with us for over a year and a half, but the concept of fully automated agentic software factories is still relatively new and a subject of discovery and experimentation.
+
+  Building your own is a great step towards incremental development and in this guide I'm going to give some tips about how to approach it based on my recent (and ongoing) experience with building one.
+pubDate: "2026-11-14T20:33:00Z"
+heroImage: "@/assets/blog/2026/1114-beginners-guide-to-agentic-software-factories.jpeg"
+tags: ["software-factories", "devex", "ai", "productivity", "coding"]
+---
+
+import {
+  ArticleSeries,
+  GithubLink,
+  Highlight,
+  WrapText,
+} from "@/components/post";
+
+## The Octoverse 2026 report
+
+Recently, the open-source community has been blooming. People are more involved and eager to contribute, since they don't really need to fully understand the codebase that they're contributing to, as long as the agent does. This has led to a massive increase in code contributions across multiple projects - from libraries to operating systems, and more and more open-source projects are spawning every day.
+
+<Highlight type="note">
+    The [GitHub Octoverse October 2026 report](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/) states that:
+
+    * Code was pushed **17.9 billion times**.
+    * Agents opened more than **40% of the pull requests** in September 2026.
+    * A total of **34.3 billion commits** across public and private repositories.
+</Highlight>
+
+According to the report, developer contributions have **more than tripled** since 2024, and the total commits are more than those accounted for in **2024 and 2025 combined**. I personally, with the help of various agents, have authored **about 8374 commits on GitHub** since September 25 at the moment of writing this post, in comparison with **11373 authored commits**, since my first recorded contribution on GitHub in 2014.
+
+## The AI slop paradigm
+
+> No good deed goes unpunished
+
+Unfortunately, managing contributions is not easy; a lot of the code that comes in is not properly checked, making successful projects harder to maintain due to non-stop contributions that don't necessarily align with the vision of the people running the projects.
+
+The problem gets deeper. Even though one of the most prominent software engineers of our time, [Linus Torvalds](https://en.wikipedia.org/wiki/Linus_Torvalds), says that he's [using AI tools to build the Linux kernel](https://www.zdnet.com/innovation/linus-torvalds-uses-ai-to-write-linux-kernel-patch/), the [Linux Foundation](https://www.linuxfoundation.org/) is reporting [25% of incoming pull requests to be pure AI slop](https://www.linuxfoundation.org/press/new-lf-research-survey-shows-generative-ai-cuts-open-source-coding-time-in-half-but-25-of-incoming-pull-requests-are-considered-ai-slop).
+
+One of my favourite projects, that this blog is built with - [Astro](https://astro.build/), was also suffering through this. The amazing engineers at Cloudflare decided to put a stop to it, by engineering an [agentic software factory to handle all incoming code](https://blog.cloudflare.com/astro-issue-triage/).
+
+<Highlight type="note">
+    Cloudflare's pipeline reads incoming bug reports, reproduces each one in a sandbox and diagnoses the root cause, then ships a preview release for the reporter to test before it opens a pull request. Open issues dropped from over 200 to about 30 in a few months. [How Cloudflare built it](https://blog.cloudflare.com/astro-issue-triage/)
+</Highlight>
+
+Bragging about Astro's empty issue inbox in August 2026 is the reason that made me focus heavily on building my own **AI software factory** to the point of **obsession** - I've been building it for almost 2 months and the finish line seems to be constantly changing positions.
+
+## Types of software factories
+
+It gives me pleasure to attempt to invent terms like "software factory grade", but it's true that you will experience different kinds of difficulty depending on the type of factory you want to build.
+
+<Highlight type="note">
+    This article focuses entirely on software factories for **MAINSTREAM SOFTWARE DEVELOPMENT**. Critical systems or any software depending on complex algorithms or tightly connected to deep understanding of hardware architecture is out of the scope of my prose.
+
+    Without any doubt, anything can be achieved with a certain amount of effort and enormous super-compute - we see amazing things being done every day. Still, at the time of writing this article, I don't recommend that every system should be handed over to agents for full-scale automation.
+</Highlight>
+
+### The completeness scale
+
+We start with skills; it's pure fun. However, creating a SOTA software factory is not an easy feat.
+
+- **Skill-only factory (BASELINE)**: This is when you [use only skills to define the roles of the workers](/blog/2026/01/system-prompts-and-skills/), including the orchestrator. When starting a factory from scratch, this is where you begin.
+
+- **Observable factories (DIFFICULTY: MODERATE)**: Once your factory starts to grow bigger, you'd like to add more insights into how things perform and how things can be improved, so that you can polish it. Stitching a few skills together gets more and more difficult once you have 4-5 stacks working together (backend, frontend, mobile, ops, etc). You'll want to know what works and what doesn't so you can improve it. This also affects agent usage and spending, so it's important.
+
+- **Semi-automated factory (DIFFICULTY: HARD)**: Once you have [solidified your factory mechanics in your skills](/blog/2026/10/writing-efficient-skills-for-llm-agents/), the principles are well defined and most of it is debugged and observable, you will want to convert parts of your processes to code: sandbox creation, branching, task state management, etc., all these done through an actual program, rather than the agent. This will improve your factory in various aspects such as integrity, predictability and security.
+
+- **Fully automated observable software factory (DIFFICULTY: COMPLEX)**: Everything that can be automated is: agents work only in sandboxes and access and secrets live for the duration of said sandboxes, agents don't touch real production environments, all spending and success are measurable, workflows are durable, restartable and continuable. This is ultimately where you want to get.
+
+### The complexity scale
+
+Creating a factory to solve a simple problem is (obviously) easier. It's good to know where you're going with what you're building.
+
+- **Single deployable backlog factory (BASELINE)**: Creating a factory for an existing codebase with a selected stack is the easiest to grasp of all types and this is where you start to build a factory from (unless you're like me, read below). You already know what you're doing and code patterns are established. You can produce specs from existing code, create a code graph and plan the next feature based on the change request (or bug report) from the backlog.
+
+- **Single deployable, project bootstrap (DIFFICULTY: MODERATE)**: Creating a new project from scratch seems trivial, especially if you know how you want to build, the only bottleneck is the size. Working on a small project with a single application, things are seemingly easier - you choose a stack, tooling, [write technical specs](/blog/2026/01/spec-driven-development/) and let the agent do its work. Early control is important, so you don't have to run refactoring. Setting the constraints on your first project is going to be easy, improving them is the harder part.
+
+- **Multiple deployables, project bootstrap (DIFFICULTY: HARD)**: Once you start to build a more complex system, this is when things get tricky. Components have to work together, requirements are more and harder to scope, you want hardened CI/CD and suddenly you have 4'000 tests running in parallel and your resources are drained. Time to optimise for parallelism and revise those gates and merging policies.
+
+- **General purpose software factory (DIFFICULTY: COMPLEX)**: Creating a factory that can automate anything inside a small, large, new **AND LEGACY** project is the ultimate beast. It's not just about having proper SDD anymore; we're talking hybrid code graphs able to pin the exact state, location and implementation of a specific feature, but also excellent regression tactics.
+
+- **BONUS: Game development factories (DIFFICULTY: HARDCORE)**: Creating a game is (for me personally) the hardest form of mainstream software engineering. Of course, it depends on the type of game, but leaving everything to full automation takes deep understanding of game design and development. Still, not impossible! The YouTuber known as [Stefan 3D AI](https://www.youtube.com/@stefan_3d_ai) gave it a go and [his success was EPIC!](https://www.youtube.com/watch?v=doR2RhsneRA) He even shared the [source and his build kit](https://www.patreon.com/Stefan3DAI/posts/world-of-windows-170793929). What a legend!
+
+<Highlight type="note">
+    I went through Stefan's build kit and it was much simpler than my understanding of a factory, but it still worked to some extent. I'm sure that the game has a lot of bugs, lacks complexity and it feels like he pre-generated the assets (I might be wrong). In any case, it's absolutely doable, which is why I'm also working on something like that, let's see how it goes!
+
+    **Props to Stefan** either way!
+</Highlight>
+
+## Anatomy a general purpose factory
+
+Building the ultimate software factory is hard, but here's my quick take on it (copied from a LinkedIn post I made a few weeks ago):
+
+1. **Workflow orchestration** - dependency-driven, multi-model, durable task execution in parallel - produces evidence-verified code satisfying engineering and quality assurance standards
+2. **Execution environment isolation** - each agent works in a sandboxed environment; resources reused across sibling sessions, released when the task is completed
+3. **Access controls** - agents access only what they need to get the job done; provisioned access is destroyed at the end of the session
+4. **Agent-less code distribution management** - code is safely merged without the use of an agent; agents never have access to the production codebase
+5. **Observability** - measurable efficiency across the board with execution metrics intersecting model efficiency and spending linked to specific jobs
+6. **Continuous optimisation** - automated self-improvement and self-debugging
+7. **Human-in-the-loop controls** - autonomous agents escalate architectural and ambiguous decisions to the operator
+
+<Highlight type="warning">
+    This subject isn't mature enough to be considered "completed". These are just my personal thoughts on the matter. Currently a factory is what you make of it.
+</Highlight>
+
+## Notable projects and tools
+
+In my opinion, currently, there's no such thing as a complete, ready-made, general-purpose software factory. There are multiple projects that represent some sort of automation engine. Here are a few projects worth checking out:
+
+* [Gastown](https://github.com/gastownhall/gastown) - orchestrator based on my [favourite agentic task manager](/blog/2026/10/long-horizon-task-management-with-beads/): [beads](https://github.com/gastownhall/beads).
+
+* [Machinist](https://github.com/owainlewis/machinist) - issue-to-PR loop operator: picks up a GitHub issue and opens a pull request with the fix.
+
+* [ESB](https://github.com/mitkox/esf) - local, AI-first software engineering factory based on Machinist. It runs durable agentic workflows through **Temporal** into **CubeSandbox** isolated environments: minimalistic state-of-art composition.
+
+* [Orca ADE](https://orca.dev/) - a tool that mixes multi-model orchestration with a code editor (IDE). It gives more control over work done on multiple worktrees and agents, allowing you to control multiple projects and sessions at once.
+
+* [Plane](https://plane.so/) - a hybrid between **Orca** and **Jira**. You get a Kanban board with tasks and delegate to agents directly.
+
+<Highlight type="note">
+    There're multiple projects and software solutions out there that are trying to solve the software factory problem. It's immensely hard, because there's no standard about how you should be using AI and everybody is doing whatever is most to their liking. It's an "under development" subject, so keep your eyes open and strive for more.
+</Highlight>
+
+## Final thoughts
+
+In my opinion, in the age of AI, software factories are a necessity for standardising the agentic workflows in software development and a few years from now they will become a commodity. Currently, my personal success with them varies. I've had 100% successful projects from scratch and I had those where I had to steer heavily after the agent finished working, caused mostly by my own bad SDD. Well, not so much bad as incomplete. What I can tell you however - I get better at it with every iteration and project, while my factories get polished in the process.
+
+We can be sure that the engineers at Anthropic and OpenAI have solved this problem better than us, so we should do our best to catch up. Still, human-in-the-loop is a great factor, with or without software factories.

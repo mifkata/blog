@@ -10,7 +10,7 @@ const meta: Meta<typeof Highlight> = {
       control: "select",
       options: ["yellow", "green", "blue", "pink"],
     },
-    block: { control: "boolean" },
+    inline: { control: "boolean" },
   },
 };
 
@@ -20,6 +20,7 @@ type Story = StoryObj<typeof Highlight>;
 export const Yellow: Story = {
   args: {
     color: "yellow",
+    inline: true,
     slots: { default: "Highlighted text" },
   },
 };
@@ -27,6 +28,7 @@ export const Yellow: Story = {
 export const Green: Story = {
   args: {
     color: "green",
+    inline: true,
     slots: { default: "Highlighted text" },
   },
 };
@@ -34,6 +36,7 @@ export const Green: Story = {
 export const Blue: Story = {
   args: {
     color: "blue",
+    inline: true,
     slots: { default: "Highlighted text" },
   },
 };
@@ -41,6 +44,7 @@ export const Blue: Story = {
 export const Pink: Story = {
   args: {
     color: "pink",
+    inline: true,
     slots: { default: "Highlighted text" },
   },
 };
@@ -48,7 +52,6 @@ export const Pink: Story = {
 export const BlockYellow: Story = {
   args: {
     color: "yellow",
-    block: true,
     slots: {
       default:
         "This is a block highlight that can contain longer text, multiple sentences, or even entire paragraphs of content.",
@@ -59,7 +62,6 @@ export const BlockYellow: Story = {
 export const BlockGreen: Story = {
   args: {
     color: "green",
-    block: true,
     slots: { default: "Green block highlight" },
   },
 };
