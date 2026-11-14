@@ -5,19 +5,19 @@
       "source": "mifkata/repo-skills",
       "sourceType": "github",
       "skillPath": "agentsmd-auditor/SKILL.md",
-      "computedHash": "ae0af2b6a3e270ec5e8f1f3f7fff3340ff6f14c8443a7a92a417e0cf77b8275a"
+      "computedHash": "809595a6d0d9e835a8ef30a838cf7355710e7f70bb7287105e93009f8c6f9751"
     },
     "agentsmd-writer": {
       "source": "mifkata/repo-skills",
       "sourceType": "github",
       "skillPath": "agentsmd-writer/SKILL.md",
-      "computedHash": "5d0c6e16421eb10b5fece20e4d45377e14e486a421f1019fbfa15bbe300332e4"
+      "computedHash": "d704c8f281e8c6f3321f4d8d9fa15f8c505ef778a6f188f4fadcb489c0722f3d"
     },
     "beads": {
       "source": "mifkata/repo-skills",
       "sourceType": "github",
       "skillPath": "beads/SKILL.md",
-      "computedHash": "98967dcdde1408d04706a441d6235fdc6077a80475517798f7dbf11356ab75fd"
+      "computedHash": "6c02fc4d9164d04a06ff527897b37ab5d4ab29507d9eaddeaf97a9e4e47b5df2"
     },
     "blog-post-editor": {
       "source": "mifkata/blog-skills",
@@ -41,31 +41,31 @@
       "source": "mifkata/dev-skills",
       "sourceType": "github",
       "skillPath": "ci-pipeline/SKILL.md",
-      "computedHash": "0a969643501fccdfbda0a064a3286fb7c4bae65adf86b9dd4413a634bfddff8f"
+      "computedHash": "00bf1375242c1faaaf0d9710959c97c5d8e29c16c994e0eac9cd3f1f0cde0610"
     },
     "e2e-web-bootstrapper": {
       "source": "mifkata/dev-skills",
       "sourceType": "github",
       "skillPath": "e2e-web-bootstrapper/SKILL.md",
-      "computedHash": "2984eda4e2a44f0438af87c351b517dd619e94652211b879fc489a522cc3d5a7"
+      "computedHash": "7174f223a9ccc1dde2f64a2256536281a1e85804f0e79dd54137008c5c376788"
     },
     "frontend-astro-bootstrapper": {
       "source": "mifkata/dev-skills",
       "sourceType": "github",
       "skillPath": "frontend-astro-bootstrapper/SKILL.md",
-      "computedHash": "564565d3452bcccceed3fb61120697ae15dbe9735ced1f77e7058354cd7ddffe"
+      "computedHash": "e65549fb731590def9af6040fc6f4bbeee065e5e3e6337f1797d01e2be1e5fb3"
     },
     "frontend-astro-builder": {
       "source": "mifkata/dev-skills",
       "sourceType": "github",
       "skillPath": "frontend-astro-builder/SKILL.md",
-      "computedHash": "dcc88f9c91a3da2e7a33063b9806ef782c6a53f2bf7f7b2c89c3c85bb1ea1e3b"
+      "computedHash": "5b8d39d86500ca59d1112973c3e26322d0e038502e6612e2dcbdf9496d746897"
     },
     "frontend-astro-reviewer": {
       "source": "mifkata/dev-skills",
       "sourceType": "github",
       "skillPath": "frontend-astro-reviewer/SKILL.md",
-      "computedHash": "4d8fbadefdbe82409496e71551b960c6fb9993819bf10dabe5a4928d0a6a1921"
+      "computedHash": "9c3dee5ef19a67d319a4ba2bae74e35d49292d3a5a4cba3ab3b408245fb33d13"
     },
     "readme-writer": {
       "source": "mifkata/repo-skills",
@@ -77,19 +77,19 @@
       "source": "mifkata/dev-skills",
       "sourceType": "github",
       "skillPath": "repo-manager/SKILL.md",
-      "computedHash": "373103d3f06365612501b3d06b578bd7adf9c723e50c87f435bb8e9d5c6be715"
+      "computedHash": "b5312101b742bde22fe2743b72b8f42dec6a59620afb89360be94a0aa019a258"
     },
     "skill-fix-handoff": {
       "source": "mifkata/repo-skills",
       "sourceType": "github",
       "skillPath": "skill-fix-handoff/SKILL.md",
-      "computedHash": "1f5b3ba8a4091df86db070eaeb48edd240fe9d4c4f7fb02f611dc695f7ecc0a7"
+      "computedHash": "1f1755830a101b621bc91c454386970dc2df5a0f6cc769c1e1996b4b3855d32d"
     },
     "skill-installer": {
       "source": "mifkata/repo-skills",
       "sourceType": "github",
       "skillPath": "skill-installer/SKILL.md",
-      "computedHash": "d276d2583893897a06f2e9185c6cf3badfe1600ff08cc7c5d7c611e0c9c60d34"
+      "computedHash": "6f46e8c94cfab1bbad42b88d399282bab7bf223a8a51bb25464916b17aeb4a8c"
     }
   }
 }
