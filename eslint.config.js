@@ -29,6 +29,18 @@ export default [
     },
     rules: {
       ...tseslint.configs.recommended.rules,
+      "no-restricted-syntax": [
+        "error",
+        { selector: "TSEnumDeclaration", message: "Use as const + unions." },
+        {
+          selector: "TSModuleDeclaration[kind='namespace']",
+          message: "No namespaces.",
+        },
+      ],
+      "no-warning-comments": [
+        "error",
+        { terms: ["stryker disable"], location: "start" },
+      ],
     },
   },
 ];
