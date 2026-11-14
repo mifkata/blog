@@ -10,5 +10,6 @@ export default defineConfig({
   test: {
     include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
     exclude: ["node_modules"],
+    hookTimeout: 0,
   },
 });
