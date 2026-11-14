@@ -8,13 +8,13 @@ import {
 
 interface Props {
   color?: HighlightColor;
-  /** A callout instead of a highlighted phrase */
-  block?: boolean;
+  /** A highlighted phrase instead of a callout*/
+  inline?: boolean;
   /** For blocks; otherwise read from the colour */
   type?: CalloutType;
 }
 
-const { color = "yellow", block = true, type } = Astro.props;
+const { color = "yellow", inline = false, type } = Astro.props;
 
 const colorClasses = {
   yellow: "bg-yellow-200/60 dark:bg-yellow-500/30",
@@ -25,13 +25,13 @@ const colorClasses = {
 ---
 
 {
-  block ? (
-    <Callout type={calloutType(type, color)}>
-      <slot />
-    </Callout>
-  ) : (
+  inline ? (
     <mark class:list={["px-1 rounded-sm", colorClasses[color]]}>
       <slot />
     </mark>
+  ) : (
+    <Callout type={calloutType(type, color)}>
+      <slot />
+    </Callout>
   )
 }
