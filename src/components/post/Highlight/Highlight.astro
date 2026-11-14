@@ -14,7 +14,7 @@ interface Props {
   type?: CalloutType;
 }
 
-const { color = "yellow", block = false, type } = Astro.props;
+const { color = "yellow", block = true, type } = Astro.props;
 
 const colorClasses = {
   yellow: "bg-yellow-200/60 dark:bg-yellow-500/30",

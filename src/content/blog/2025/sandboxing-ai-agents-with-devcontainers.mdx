@@ -19,7 +19,7 @@ import { ArticleSeries, Highlight } from "@/components/post";
   current="/blog/2025/sandboxing-ai-agents-with-devcontainers/"
 />
 
-<Highlight block>
+<Highlight>
 This article was first published in December 2025. It was very raw and included mostly code samples from what I did at the time. For some reason, most of the work that I showed was manual, which isn't what I'd recommend in the SOTA of October 2026, so it was fully rewritten, end to end.
 </Highlight>
 
@@ -62,11 +62,11 @@ You don't need my `Dockerfile`: copy/pasting code is, as my friend [Mitko](https
 Take a look at Anthropic's [dev container reference](https://github.com/anthropics/claude-code/tree/main/.devcontainer) for a guide on how to set up yours. Its firewall limits outbound traffic to the domains its script allows. The idea applies to any agent: allow only what it needs.
 
 
-<Highlight block type="note">
+<Highlight type="note">
 Using `git worktrees` to run multiple agent sessions is now much easier, especially since you can write your own tooling much better, plus you have things like `claude -w [worktree]`, but remember that the worktree paths on your local machine won't match the worktree paths on the dev container, which might lead to some serious issues!
 </Highlight>
 
-<Highlight block type="warning">
+<Highlight type="warning">
 **Given unrestricted access to your repository**, the agent could modify your commit tree and force push changes, potentially erasing commit history. In the case of GitHub, for example, if a token happens to carry further permissions, it could change the repository settings to grant itself capabilities it didn't have before (like disabling branch restrictions on **main** to allow `--force` push).
 </Highlight>
 
@@ -122,7 +122,7 @@ pkill -f 'socat TCP-LISTEN:4545' && \
     echo '🔕 Notifier stopped.'
 ```
 
-<Highlight block type="warning">
+<Highlight type="warning">
 Never point `socat` at a shell (e.g. `EXEC:/bin/bash`). It defeats the purpose of the sandbox!
 </Highlight>
 

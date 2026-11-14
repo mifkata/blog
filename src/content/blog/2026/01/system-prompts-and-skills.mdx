@@ -19,7 +19,7 @@ import {
   WrapText,
 } from "@/components/post";
 
-<Highlight block>
+<Highlight>
   > **Updated in October 2026:** Rewritten for how system prompts and skills work today. The first version, from January, documented my own command set one file at a time - [more at the end](#how-this-article-changed).
 </Highlight>
 
@@ -37,7 +37,7 @@ The knowledge and decisions made within the current conversation are what we cal
     ```
 </WrapText>
 
-<Highlight block type="note">
+<Highlight type="note">
 All agents I have tested so far have event hooks that can execute shell commands during `session start` or after `compact`. The text outputted by them is loaded in the context. In addition, many agents now have built-in **memories**, which usually are just a bunch of instructions around the way you work. The agent will inject those too into the context - this is done differently across different platforms and usually can be disabled.
 </Highlight>
 
@@ -47,7 +47,7 @@ All agents I have tested so far have event hooks that can execute shell commands
 
 Not having an `AGENTS.md` (or `CLAUDE.md`) is going to cause more agentic drift. Because LLM responses to the same prompt are non-deterministic (i.e. the output is different every time for the same question), we use the **system prompts** to constrain that behaviour. This is our "first line of defence" against hallucinations and sporadic behaviour.
 
-<Highlight block type="tip">
+<Highlight type="tip">
 **Claude users**: Write your system prompts to be vendor agnostic and save them in `AGENTS.md`, then put `@AGENTS.md` in your `CLAUDE.md`. Prefixing a filepath with `@` makes **Claude** load that file in full. This is done so you can have **Claude-specific** instructions, if you'd like. This makes system prompts reusable across different platforms such as **Codex**, **Cursor** and **opencode**.
 </Highlight>
 
@@ -64,15 +64,15 @@ There are numerous things that people put in their **system prompt**. Here I'm g
 - **Docs/References**: usually during agentic workflows a stack of knowledge is created that goes in a folder like `docs`. This is where you'd like to tell the agent about it and explain the purpose of different sub-sections (e.g. `docs/planning`, `docs/decisions`).
 - **Sub-agents (Advanced)**: when you run a multi-model workflow, specifying what kind of agents should be used can prove very valuable, especially for simpler tasks that can be handled with quicker, cheaper models with disabled reasoning.
 
-<Highlight block type="note">
+<Highlight type="note">
 **A system prompt varies** for every person, team and project. Having it efficiently written is a process of experimentation and iteration. Measuring its efficiency is what makes a difference in the long run.
 </Highlight>
 
-<Highlight block type="note">
+<Highlight type="note">
 **Sub-agents** spawned within the same project will also load `AGENTS.md`.
 </Highlight>
 
-<Highlight block type="warning">
+<Highlight type="warning">
 Keeping your `AGENTS.md` minimal is essential. Growing it too big and putting too many rules in there causes context rot and agentic drift (i.e. the agent won't follow your instructions and you will get frustrated).
 </Highlight>
 
@@ -91,14 +91,14 @@ There isn't a definitive framework for how **system prompts** are written, so it
 
 I personally have a tool to create new repositories with an `AGENTS.md` template that I consistently improve. I also have skills for `AGENTS.md` authoring and verification, in which I add rules (e.g. "agents should never read the contents of `docs` without the call made by a skill").
 
-<Highlight block type="tip">
+<Highlight type="tip">
 Three rules that easily apply to every project. Ask the agent to add rules to your `AGENTS.md` to always:
 - explain questions by adding context in the question itself and the description for every option
 - generate a report of the work done, once a job has completed
 - ask what to do next and propose a handoff to be used in a follow-up conversation
 </Highlight>
 
-<Highlight block type="warning">
+<Highlight type="warning">
 Having a toolkit to manage **system prompts** is great, but I advise against starting with it from the beginning. Wait for the need to arise before optimising for it. When it does, ask your agent to scan your existing projects to identify repetitive, viable requirements, and propose a plan for how to reuse them across existing and future projects.
 </Highlight>
 
@@ -108,7 +108,7 @@ A repetitive task in AI slang is also known as an **inner loop**. Identifying su
 
 I highly recommend writing **skills** and **system prompts** by hand first, so that you can learn the pitfalls yourself, but using an agent to write them for you becomes invaluable for structure, correctness and completeness. There are various ways to start [writing efficient skills](/blog/2026/10/writing-efficient-skills-for-llm-agents/). I suggest looking first at the [wide variety of open-source examples](https://www.skills.sh/) before starting your own.
 
-<Highlight block type="warning">
+<Highlight type="warning">
 Never use open-source skills without reading and forking them first. Avoid falling victim to the [prompt injection attack vector](https://en.wikipedia.org/wiki/Prompt_injection).
 </Highlight>
 
@@ -139,7 +139,7 @@ There are additional, **optional**, properties that can go in a skill's frontmat
 - **metadata**: additional skill information such as version, author, etc. written as key/value pairs
 - **allowed-tools**: the list of shell commands which the skill can run (e.g. `Bash(git:*) Bash(jq:*) Read`)
 
-<Highlight block type="tip">
+<Highlight type="tip">
 Like with **system prompts**, try to write your skills to be vendor agnostic. However, if you do have strong preferences towards a specific vendor, you should know that both [Anthropic](https://code.claude.com/docs/en/skills) and [OpenAI](https://developers.openai.com/api/docs/guides/tools-skills) have their own specific parameters when executing skills. For example, `disable-model-invocation: true` prevents **Claude** from running a skill and only the user can trigger it manually, and `context: fork` says that a skill can only be executed in a sub-agent.
 </Highlight>
 
@@ -155,7 +155,7 @@ It's harder to define a reusable structure for skills, as they greatly vary base
 - **Rules**: things to do and things to avoid; keep those separate from the procedure
 - **References**: links to the building blocks of a skill and how to use them
 
-<Highlight block type="note">
+<Highlight type="note">
 As with **system prompts**, it is essential to have a kit to build skills, but this is slightly harder, as **skills** need to be executed, their performance evaluated, defects fixed, etc. I suggest having a few sets done before working on a framework to optimise them. Since proprietary skills are usually built to work together, debugging them becomes much harder and more complex as they grow.
 </Highlight>
 

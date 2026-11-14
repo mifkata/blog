@@ -29,7 +29,7 @@ import {
   current="/blog/2026/01/spec-driven-development/"
 />
 
-<Highlight block>
+<Highlight>
   > **Updated in October 2026:** This guide to spec-driven development has been heavily refined and updated. The original version walked through a set of homegrown slash-commands that I no longer use - you'll find the full history [at the end](#how-this-article-changed).
 </Highlight>
 
@@ -77,7 +77,7 @@ Every change then follows the same loop:
 
 OpenSpec is a good fit for **existing codebases**. You can use it to scan the code and build on explicit requirements, which makes it useful for legacy projects, or when you want to work spec-first but the rest of the team doesn't share your workflow.
 
-<Highlight block color="pink">
+<Highlight color="pink">
   > **Caveat:** OpenSpec's skills use a lot of tokens. Once a project has its specs in place, the full proposal-to-archive loop can be more process than a small change deserves, and a well-refined prompt often does the job.
 </Highlight>
 
@@ -107,7 +107,7 @@ This blog made that move in July 2026: its OpenSpec specs became closed beads is
 
 That breakdown is the important part. A big task handed to a single agent bloats its context, and the more it carries, the more room there is for discrepancies between what was asked and what was built. So I ask the agent to split bigger work into reviewable chunks in beads, and each chunk goes to a separate agent with a smaller context.
 
-<Highlight block>
+<Highlight>
   > **Code should always be verified by a person.** I use a lot of agentic work in code reviews, but a human stays in the loop. When a framework specs a big chunk of work in one go, that review gets much harder.
 </Highlight>
 

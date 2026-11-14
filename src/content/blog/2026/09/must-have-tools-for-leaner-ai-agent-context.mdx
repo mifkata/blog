@@ -34,7 +34,7 @@ In the last several months I've been working on personal and professional projec
 
 After a couple of months off, I'm getting back to writing, and the topic that has been on my mind the most is token efficiency.
 
-<Highlight block>
+<Highlight>
   > Nowadays, when the agent underperforms, **I assume the problem is on my side** - either ***I polluted my context window*** with irrelevant information, or ***my prompts were ambiguous***, requiring the agent to do more research and reasoning before acting, which in turn ***pollutes its context even further***.
 </Highlight>
 
@@ -69,7 +69,7 @@ Installing it takes a minute:
 
 The `init` command installs a **Claude Code hook** that transparently rewrites commands, so `git status` becomes `rtk git status` without the agent being aware of it. Integrations for Gemini CLI, Codex, Cursor and others are available as well.
 
-<Highlight block>
+<Highlight>
   > **NOTE:** There's another project called "rtk" (Rust Type Kit) on crates.io. If `rtk gain` doesn't work, you've installed the wrong one.
 </Highlight>
 
@@ -84,7 +84,7 @@ My favourite part is `rtk gain` - it shows how many tokens you've actually saved
 
 Not quite the advertised 60-90%, but still more than half of my shell output never made it to the model. There's also `rtk discover`, which goes through your **Claude Code** history and finds commands that could have been optimised, but weren't.
 
-<Highlight block color="pink">
+<Highlight color="pink">
   > **Caveat:** The filtering can be a bit too aggressive at times. I've seen it collapse diffs and mangle `find` output, which can mislead the agent. For those cases, `rtk proxy <cmd>` runs the raw command without filtering.
 </Highlight>
 
@@ -109,7 +109,7 @@ In proxy mode, you run it locally and point your client to it, instead of the pr
 
 This works well with pretty much anything that talks to an **OpenAI-compatible API** - your own agents, scripts and self-hosted AI setups. It also comes with a dashboard, savings statistics and commands to inspect what has been compressed and how.
 
-<Highlight block color="pink">
+<Highlight color="pink">
   > #### Claude Code through the proxy
   >
   > **headroom** suggests running **Claude Code** through the proxy with `ANTHROPIC_BASE_URL=http://localhost:8787 claude`. By default, the proxy enforces its own rate limit of **100K tokens per minute**, shared by all sessions on the same credentials. Once a conversation grows past that limit, every request is **rejected locally** with a `429`, which **Claude Code** reports as the server limiting requests.
