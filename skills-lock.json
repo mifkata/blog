@@ -19,24 +19,6 @@
       "skillPath": "beads/SKILL.md",
       "computedHash": "6c02fc4d9164d04a06ff527897b37ab5d4ab29507d9eaddeaf97a9e4e47b5df2"
     },
-    "blog-post-editor": {
-      "source": "mifkata/blog-skills",
-      "sourceType": "github",
-      "skillPath": "blog-post-editor/SKILL.md",
-      "computedHash": "43de8ba71a8f70b9de56af54966989a65ee8d2afd8684032b77cc0ccc0ca3fe8"
-    },
-    "blog-post-enhancer": {
-      "source": "mifkata/blog-skills",
-      "sourceType": "github",
-      "skillPath": "blog-post-enhancer/SKILL.md",
-      "computedHash": "9668bc4f82f2880006eec624c40dc7913d9372395fde531f59a56f9698405fd1"
-    },
-    "blog-post-proofreader": {
-      "source": "mifkata/blog-skills",
-      "sourceType": "github",
-      "skillPath": "blog-post-proofreader/SKILL.md",
-      "computedHash": "c5761aeb7a82f374e3c01a26eb9ff0970ca41ad42f056a4350a54896fed0b1f4"
-    },
     "ci-pipeline": {
       "source": "mifkata/dev-skills",
       "sourceType": "github",

@@ -73,3 +73,12 @@ Work is tracked with Beads (`bd`). Load the `beads` skill before any `bd` comman
 - Code comments are minimal and technical; never a decision, question, rule or bead ID, a skill name, or design reasoning in code.
 - `AGENTS.md` lines state rules and facts only; never a bead, decision or question ID; baseline item IDs (a bootstrapper's baseline keys) are facts: the decision stays on its bead or spec file.
 <!-- /repo-manager -->
+
+<!-- skill-author:local -->
+## Local skills
+
+- Local mode (no `skills/domains.json`): every `skills/<skill>/` is a local skill, symlinked into each runtime skill dir (`.claude/skills/`, `.agents/skills/`); never published.
+- Change: `skill-author` → `skill-verify <skill>`, one cycle: its audit (`skill-auditor`) is the one audit, every finding fixed in the same run (recommended option unasked; one batched question only for a change to a skill's input, output or template shape, or a destructive one), verify findings fixed in that run too, never a new audit → fix → verify loop; verified → README (`readme-writer`), lint, commit of the skill and its records, never asked (standing approval); never pushed.
+- Beads: one SKILL EPIC per local skill, titled `<skill>`, at most one open; it holds the skill's requests, findings and fixes.
+- Defect in a local skill → fixed through `skill-author` with the skill's other known issues, then one `skill-verify`; beads only as resume log (blockers, majors, runner failures: one per skill per run; minors none), never a bead per finding; never a skill handoff.
+<!-- /skill-author:local -->

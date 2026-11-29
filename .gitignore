@@ -63,12 +63,9 @@ dolt-config.log
 # Claude Code: local settings, commands and skills stay private
 .claude/
 
-# Agent skills stay private (skills-lock.json is tracked). `/*` rather than `/`
-# so a skill made public can be re-included with `!.agents/skills/<name>/`
-.agents/skills/*
-!.agents/skills/blog-post-new/
-!.agents/skills/blog-note-new/
+# Installed agent skills stay private (skills-lock.json is tracked); local
+# skills live in skills/ and are linked into the runtime skill dirs
+.agents/skills/
 
 # Agent records (audits, skill handoffs) stay local
 docs/
-.blog-review/

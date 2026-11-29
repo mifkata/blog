@@ -1,0 +1,69 @@
+{
+  "id": "option-choice",
+  "version": 1,
+  "decision": "an option this skill recommends to the user or picks itself",
+  "threshold": 50,
+  "criteria": [
+    {
+      "key": "fit",
+      "weight": 30,
+      "floor": 2,
+      "anchors": {
+        "0": "contradicts the spec, the request or an accepted decision",
+        "1": "meets a minor part of what the spec or request needs",
+        "2": "meets the core need with gaps the spec names",
+        "3": "meets the spec and request with small gaps",
+        "4": "meets the spec and request fully",
+        "5": "meets them fully and covers the cases the spec names next"
+      }
+    },
+    {
+      "key": "consistency",
+      "weight": 20,
+      "anchors": {
+        "0": "breaks the project's conventions or a neighbor's contract",
+        "1": "needs changes in several neighbors or conventions",
+        "2": "needs one neighbor or convention change",
+        "3": "follows conventions with a local exception",
+        "4": "follows the project's conventions and contracts",
+        "5": "follows them and reuses an existing decision or pattern"
+      }
+    },
+    {
+      "key": "risk",
+      "weight": 20,
+      "anchors": {
+        "0": "likely to fail or cause data loss or a security gap",
+        "1": "high risk with no mitigation",
+        "2": "notable risk with a partial mitigation",
+        "3": "moderate risk, mitigated",
+        "4": "low risk",
+        "5": "negligible risk, proven in this project"
+      }
+    },
+    {
+      "key": "cost",
+      "weight": 15,
+      "anchors": {
+        "0": "cost or effort out of proportion to the need",
+        "1": "very high cost or effort",
+        "2": "high cost or effort",
+        "3": "moderate cost or effort",
+        "4": "low cost or effort",
+        "5": "trivial cost or effort"
+      }
+    },
+    {
+      "key": "reversibility",
+      "weight": 15,
+      "anchors": {
+        "0": "irreversible",
+        "1": "reversible only with a migration and data work",
+        "2": "reversible with a migration",
+        "3": "reversible with code changes in several places",
+        "4": "reversible with a local change",
+        "5": "reversible by a config or one-line change"
+      }
+    }
+  ]
+}

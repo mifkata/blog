@@ -12,7 +12,12 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-const script = join(dirname(fileURLToPath(import.meta.url)), "new.mjs");
+const script = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "scripts",
+  "new.mjs",
+);
 const date = "2026-11-02T01:30:45Z";
 const path = "src/content/blog/2026/11/cafe-dont-panic.mdx";
 
@@ -90,4 +95,51 @@ test("rejects bad input as usage errors", () => {
   assert.equal(run(root, "--title", "Only").status, 2);
   assert.equal(run(root, "--title", "!!!", "--description", "x").status, 2);
   assert.equal(run(root, ...valid.slice(0, 4), "--date", "nope").status, 2);
+});
+
+function fakePnpm(output) {
+  const bin = mkdtempSync(join(tmpdir(), "post-new-bin-"));
+  writeFileSync(join(bin, "pnpm"), `#!/bin/sh\necho '${output}'\n`, {
+    mode: 0o755,
+  });
+  return { ...process.env, PATH: `${bin}:${process.env.PATH}` };
+}
+
+const runEnv = (root, env, ...args) =>
+  spawnSync("node", [script, ...args], { cwd: root, encoding: "utf8", env });
+
+test("rejects an unknown option with usage", () => {
+  const result = run(repo(), ...valid, "--nope");
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /usage: new\.mjs/);
+});
+
+test("defaults the date to now", () => {
+  const output = JSON.parse(
+    run(repo(), "--title", "Now", "--description", "x", "--dry-run").stdout,
+  );
+  const now = new Date().toISOString();
+  assert.equal(
+    output.path,
+    `src/content/blog/${now.slice(0, 4)}/${now.slice(5, 7)}/now.mdx`,
+  );
+});
+
+test("uses the running dev server origin", () => {
+  const env = fakePnpm("Astro dev server running at http://localhost:4999/");
+  const output = JSON.parse(runEnv(repo(), env, ...valid, "--dry-run").stdout);
+  assert.equal(
+    output.url,
+    "http://localhost:4999/blog/2026/11/cafe-dont-panic/",
+  );
+});
+
+test("falls back to the default origin when no server is reported", () => {
+  const output = JSON.parse(
+    runEnv(repo(), fakePnpm("not running"), ...valid, "--dry-run").stdout,
+  );
+  assert.equal(
+    output.url,
+    "http://localhost:4321/blog/2026/11/cafe-dont-panic/",
+  );
 });

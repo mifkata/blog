@@ -38,7 +38,10 @@ function devOrigin(root) {
       stdio: ["ignore", "pipe", "ignore"],
       timeout: 10000,
     });
-    return /running at (http:\/\/[^\s]+)/.exec(status)?.[1] ?? DEFAULT_ORIGIN;
+    return (
+      /running at (http:\/\/[^\s]+?)\/?(?:\s|$)/.exec(status)?.[1] ??
+      DEFAULT_ORIGIN
+    );
   } catch {
     return DEFAULT_ORIGIN;
   }
