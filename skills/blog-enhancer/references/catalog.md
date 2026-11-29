@@ -39,6 +39,6 @@ Non-exhaustive — derive others. Purpose outside § Kinds → new kind name pro
 
 One message: table `element · new|changed|removed · proposed kinds · evidence (uses, sample | story)`; changed → props, slots diff vs element file, whether each pattern holds. Ask (SKILL.md § Mode Asking): approve whole batch (recommended) | adjust (per element: kind options + `not an enhancement`, ≤4 questions per call) | skip (elements stay `draft`, unused this run).
 
-- Answers → element files (`assets/templates/element.md`): `status: final`, `kinds` (`[]` = not an enhancement), patterns, `hash`, `date`, `answer` verbatim, `scores` = batch decision's score output per approved | adjusted element, else `none`.
+- Answers → element files per SKILL.md § Templates: `status: final`, `kinds` (`[]` = not an enhancement), patterns, `hash`, `date`, `answer` verbatim, `scores` = batch decision's score per approved | adjusted element, else `none`.
 - Changed, pattern valid → `hash`, `date` updated, kinds kept. Props removed | renamed → patterns rebuilt, shown before saving. Changed with `kinds: []` → hash updated, final reply, not asked.
 - Removed → `withdrawn`; other records untouched. Unused → kept. `draft` from non-interactive run → next batch.

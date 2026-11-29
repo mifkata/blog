@@ -12,6 +12,8 @@ const USAGE = `usage: node proofscan.mjs <command> <post> [options]   post: .mdx
   snap <post>                                    copy the post to <tmpdir>/blog-proofreader/, print the copy's path
   check <post> --orig COPY                       protected text identical to the copy, updatedDate change, changed tokens per line
   stamp <post> --date YYYY-MM-DD [--field NAME]  set the updated-date line, else insert it after the date line (field updatedDate); mirrors its format
+  log <decisions.md> < row.json                  append one decision row; creates the file from its template when absent
+row.json: {"date":"YYYY-MM-DD","post":"<slug>","item":"<category> L<a>–L<b>","pick":"applied A","answer":"<verbatim>","scores":{…}|null}
 fixes.json: [{"id":"PR-01","code":"SP","line":41,"old":"recieve","new":"receive","why":"…"}]; old: verbatim, one match starting on line
 codes: SP PU CAP SVA PAA FRAG RUN MOD HOM PREP ART TENSE WORD FMT TONE · exit: 0 ok, 1 ERROR or protected-text difference, 2 usage`;
 
@@ -2049,6 +2051,60 @@ const cmdStamp = (a) => {
   return `L${upd + 1} ${line} (was: ${doc.lines[upd]})`;
 };
 
+const LOG_HEAD = [
+  "---",
+  "id: proofreader-decisions",
+  "status: active",
+  "kind: decisions",
+  "skill: blog-proofreader",
+  "updated: {date}",
+  "---",
+  "# Proofreader decisions",
+  "",
+  "| Date | Post | Item | Pick | Answer | scores |",
+  "| --- | --- | --- | --- | --- | --- |",
+];
+const cell = (v) => String(v).replace(/\r?\n/g, " ").replaceAll("|", "\\|");
+
+const readRow = () => {
+  const src = attempt(() => fs.readFileSync(0, "utf8"), "");
+  let row;
+  try {
+    row = JSON.parse(src);
+  } catch (e) {
+    throw new Fail(`row JSON on stdin: ${e.message}`, { cause: e });
+  }
+  if (!row || typeof row !== "object" || Array.isArray(row))
+    throw new Fail("row JSON on stdin: expected one object");
+  const missing = ["date", "post", "item", "pick", "answer"].filter(
+    (k) => typeof row[k] !== "string" || !row[k].trim(),
+  );
+  if (missing.length) throw new Fail(`row: missing ${missing.join(", ")}`);
+  if (!fromIso(row.date)) throw new Fail("row: date must be YYYY-MM-DD");
+  return row;
+};
+
+const cmdLog = (a) => {
+  const row = readRow();
+  let scores = row.scores ?? "none";
+  if (typeof scores !== "string") scores = JSON.stringify(scores);
+  const line = `| ${[row.date, row.post, row.item, row.pick, `"${row.answer}"`, scores].map(cell).join(" | ")} |`;
+  const exists = isFile(a.post);
+  let text = exists
+    ? fs.readFileSync(a.post, "utf8")
+    : `${LOG_HEAD.join("\n").replace("{date}", row.date)}\n`;
+  if (
+    exists &&
+    !text.includes("| Date | Post | Item | Pick | Answer | scores |")
+  )
+    throw new Fail(`${a.post}: not a decisions log (table header missing)`);
+  text = text.replace(/^updated: .*$/mu, `updated: ${row.date}`);
+  if (!text.endsWith("\n")) text += "\n";
+  fs.mkdirSync(path.dirname(path.resolve(a.post)), { recursive: true });
+  fs.writeFileSync(a.post, `${text}${line}\n`);
+  return `${exists ? "appended" : "created"} ${a.post}: ${line}`;
+};
+
 const protectedSeq = (doc) => {
   const out = [];
   let cur = "";
@@ -2110,9 +2166,7 @@ const cmdCheck = (a) => {
     tn.map((x) => x[0]),
   )) {
     if (tag === "equal") continue;
-    let line = 0;
-    if (j2 > j1) line = tn[j1][1];
-    else if (tn.length) line = tn[Math.min(j1, tn.length - 1)][1];
+    const line = j2 > j1 ? tn[j1][1] : to[i1][1];
     const r = bucket(per, line, () => [0, 0]);
     r[0] += i2 - i1;
     r[1] += j2 - j1;
@@ -2152,6 +2206,7 @@ const COMMANDS = {
   snap: {},
   check: { "--orig": "str" },
   stamp: { "--date": "str", "--field": "str" },
+  log: {},
 };
 const REQUIRED = { check: ["--orig"], stamp: ["--date"] };
 const UNITS = ["--para", "--section", "--lines", "--around"];
@@ -2240,7 +2295,8 @@ const isFile = (p) => {
 const main = (argv) => {
   const a = parseCli(argv);
   if (a.help) return [USAGE, 0];
-  if (!isFile(a.post)) throw new Usage(`no such file: ${a.post}`);
+  if (a.cmd !== "log" && !isFile(a.post))
+    throw new Usage(`no such file: ${a.post}`);
   if (a.cmd === "check" && !isFile(a.orig))
     throw new Usage(`no such file: ${a.orig}`);
   const run = {
@@ -2251,6 +2307,7 @@ const main = (argv) => {
     snap: cmdSnap,
     check: cmdCheck,
     stamp: cmdStamp,
+    log: cmdLog,
   }[a.cmd];
   const r = run(a);
   return Array.isArray(r) ? r : [r, 0];

@@ -30,7 +30,7 @@ BOUNDARY: structure, flow, clarity, redundancy, voice, components, synopsis → 
 
 | Without confirmation | After user's pick | Never |
 | --- | --- | --- |
-| Read posts, notes, schema, style sheet · `PS scan\|show\|diff\|snap\|check` | `PS apply`, `PS stamp` · style sheet create (`register.mjs set .`) \| upsert · decision rows appended | Sibling posts, unnamed components, schema, config, git · any file but target, style sheet, decision log |
+| Read posts, notes, schema, style sheet · `PS scan\|show\|diff\|snap\|check` | `PS apply`, `PS stamp` · style sheet create (`register.mjs set .`) \| upsert · decision rows (`PS log`) | Sibling posts, unnamed components, schema, config, git · any file but target, style sheet, decision log |
 
 ## Rules
 
@@ -48,7 +48,7 @@ BOUNDARY: structure, flow, clarity, redundancy, voice, components, synopsis → 
 - R12 Never invent facts, names, numbers. Suspected factual | technical error → summary line, never fix.
 - R13 `updatedDate` only per § updatedDate.
 - R14 Scored options: every option this skill recommends to the user or picks itself is scored on the `option-choice` rubric (`node <skill-dir>/scripts/rubric.mjs show option-choice`: the project's `docs/rubrics/option-choice.json`, else `assets/rubrics/option-choice.json`); `node <skill-dir>/scripts/rubric.mjs score option-choice <scores.json>` (`{options: [{option, scores: {<criterion>: 0-5}}]}`) ranks them; each option's label carries its total (`<label> (<total>)`), the `top` option first and marked `(recommended)`; none passes → every option shown, none recommended, the failing criteria named; a choice the skill makes itself follows `top`; the score output is recorded with the decision (its record's `scores` field, else bd metadata `rubric`). Actions are unscored: the next-step question, an order check, the approval of a shown plan or outline (skill-author principles 26).
-- R15 Decision log: every scored decision (applied, skipped, kept) → one `docs/blog-proofreader/decisions.md` row (§ Templates); appended, never rewritten; only when file exists | consented (P4). Style-sheet row from a scored answer names the row's date in `src`.
+- R15 Decision log: every scored decision (applied, skipped, kept) → one `docs/blog-proofreader/decisions.md` row via `PS log`; appended, never rewritten; only when file exists | consented (P4). Style-sheet row from a scored answer names the row's date in `src`.
 
 ## Mode
 
@@ -67,9 +67,9 @@ Re-run: style sheet + file state define what is left.
 - P2 `PS snap <target>` → `<orig>`. `PS scan <target> --blog-dir src/content/<collection>` → status, language, outline, frontmatter text, text props, evidence, casing, conventions.
 - P3 Queue (silent): load `checks.md`; read every outline unit top→bottom; scan = evidence, confirmed by reading; add grammar, confused words, tense, modifiers, tone. Item `{id, code, line, old, new, why?}`; judgment = 2–3 minimal options `PR-nnA|B|C`. `old` = shortest verbatim span with the error, unique on its line. `why` ≤8 words when diff alone does not explain (confused words, prepositions, articles, cross-clause agreement, conventions). R3, R11 items dropped. Per section: obvious → batches ≤16 (more → split by paragraph); judgment → questions in line order. `PS diff` whole queue; every `ERROR` resolved before asking.
 - P4 Opener: `<slug> · <collection> · <status> · <language>[ <variant>] · <N> fixes: <o> obvious in <b> batches · <j> judgment · <count per category>`. Questions in order: open conventions · style sheet off template (P1) · consent when style sheet | decision log absent (once per session, one yes/no for both, R14 totals) · status if `unknown` · proceed → apply all, review diff (recommended; `approval` upserted) | review batches and items | obvious only | stop. `approval` row present → skipped (`all` applies, `review` walks); either overridable on request. Convention answers → affected items rebuilt, `diff` re-run.
-- P5 Loop sections top→bottom: obvious batch, then judgment questions. Single approval (R5) → no questions, each batch + top option applied in order, recorded (R15). Each answer → `PS apply <target> --ids <IDs>` (items on stdin); next context from fresh `show`, lines from current file (`apply` prints delta); stale `old` → rebuilt. Controls: `skip` · `skip <category>` · `back` (inverse of last applied set) · `queue` · `stop` (→ P6).
+- P5 Loop sections top→bottom: obvious batch, then judgment questions. Single approval (R5) → no questions, each batch + top option applied in order, recorded (R15). Each answer → `PS apply <target> --ids <IDs>` (items on stdin); next context from fresh `show`, lines from current file (`apply` prints delta); each changed sentence re-read: ungrammatical → `back`, next option; stale `old` → rebuilt. Controls: `skip` · `skip <category>` · `back` (inverse of last applied set) · `queue` · `stop` (→ P6).
 - P6 § updatedDate.
-- P7 `PS check <target> --orig <orig>` → `protected: identical` required; else stop, show, offer inverse. Consented → `register.mjs upsert` session's conventions, words, exceptions; decision rows appended. Final reply = § Templates summary, then next-step question per § Asking, ≤4 applicable, rest listed: continue remaining <r> (r > 0) | `npx astro check` | revisit kept | skipped | proofread another post or note | stop. Non-interactive → listed.
+- P7 `PS check <target> --orig <orig>` → `protected: identical` required; else stop, show, offer inverse. Consented → `register.mjs upsert` session's conventions, words, exceptions; each decision → `PS log` (R15). Final reply = § Templates summary, then next-step question per § Asking, ≤4 applicable, rest listed: continue remaining <r> (r > 0) | `npx astro check` | revisit kept | skipped | proofread another post or note | stop. Non-interactive → listed.
 
 ## Question format
 
@@ -119,6 +119,7 @@ Judgment:
 | `PS diff <target> < fixes.json` · `PS apply <target> [--ids ID,…] < fixes.json` | P3, displays · picks (all-or-nothing) |
 | `PS snap <target>` · `PS check <target> --orig <orig>` | P2 · P7 |
 | `PS stamp <target> --date YYYY-MM-DD [--field <name>]` | § updatedDate |
+| `PS log docs/blog-proofreader/decisions.md < row.json` | R15: `{date, post, item, pick, answer, scores}`; creates the file when absent |
 | `node <skill-dir>/scripts/query.mjs docs/blog-proofreader/style-sheet.json <conventions\|words\|exceptions> --where …` | R8: `key=<key> lang=<lang>`, else `lang=any`; words `--where lang=<lang> --where lang=any --any` |
 | `node <skill-dir>/scripts/register.mjs docs/blog-proofreader/style-sheet.json set\|upsert …` | P7 |
 
@@ -165,22 +166,7 @@ docs/blog-proofreader/decisions.md scored decisions (R15, same consent)
 - `key` ∈ `checks.md` convention keys; `lang` = language code | `any` (only when answer names every language). `src` = `convention <n>/<m> posts` | `answer <YYYY-MM-DD>: "<verbatim>"` (+ ` · decision <YYYY-MM-DD>` from a scored answer).
 - `id` = `<key>:<lang>` | `<word>:<lang>` | `<slug>:<text>`; upserted by `id`, never removed. Words → every target in `lang`; exceptions → their target (`post` = its slug, post or note) while `text` verbatim in it.
 
-`docs/blog-proofreader/decisions.md`:
-
-```markdown
----
-id: proofreader-decisions
-status: active
-kind: decisions
-skill: blog-proofreader
-updated: YYYY-MM-DD
----
-# Proofreader decisions
-
-| Date | Post | Item | Pick | Answer | scores |
-| --- | --- | --- | --- | --- | --- |
-| <YYYY-MM-DD> | <slug> | <category> L<a>–L<b> | applied A\|B · skipped · kept | "<verbatim>" | <rubric.mjs score output, one-line JSON \| none> |
-```
+`docs/blog-proofreader/decisions.md`: written only by `PS log` (frontmatter `id: proofreader-decisions`, `kind: decisions`, `skill`, `updated`; table `Date \| Post \| Item \| Pick \| Answer \| scores`, `pick` = `applied A\|B` · `skipped` · `kept`, `scores` = `rubric.mjs score` output | `none`).
 
 Summary (final reply):
 

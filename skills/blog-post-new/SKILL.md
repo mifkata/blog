@@ -39,7 +39,7 @@ BOUNDARY: notes → `blog-note-new` · editing existing posts → author, `blog-
 - P1 `<new> --title "<title>" --description "<description>" [--date <ISO date>] --dry-run`; title, description, slug, path shown; confirmation | corrections awaited.
 - P2 `<new>` with confirmed values; non-zero exit → stop, reported.
 - P3 `pnpm exec astro sync` validates frontmatter; failure → reported.
-- P4 Final reply: `path`, `url`, every `next` line of the JSON. Then next-step question, `stop` last: write the post | `blog-enhancer` on it | stop.
+- P4 Final reply: `path`, `url`, every `next` line of the JSON. Then next-step question, `stop` last: write the post | `blog-enhancer` on it | `blog-proofreader` on it | stop.
 
 ## Commands
 

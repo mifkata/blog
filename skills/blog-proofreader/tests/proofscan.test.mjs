@@ -1099,7 +1099,7 @@ describe("snap and check", () => {
         "protected: identical (12 segments)",
         "updatedDate: updatedDate: 2020-02-03 → updatedDate: 2026-01-01",
         "changed tokens: 2 of 41 (4.9%) on 2 lines",
-        "  L20 −1 +0 · L32 −1 +0",
+        "  L20 −1 +0 · L30 −1 +0",
       ),
     );
     fs.writeFileSync(
@@ -1141,7 +1141,15 @@ describe("snap and check", () => {
     fs.writeFileSync(file, "`code`\n");
     assert.match(
       run(["check", file, "--orig", orig]).stdout,
-      /changed tokens: 3 of 3 \(100\.0%\) on 1 lines\n {2}L0 −3 \+0\n$/,
+      /changed tokens: 3 of 3 \(100\.0%\) on 1 lines\n {2}L1 −3 \+0\n$/,
+    );
+    const pure = fixture("p.md", lines("Alpha beta.", "Gamma."));
+    const porig = path.join(pure.root, "o.md");
+    fs.copyFileSync(pure.file, porig);
+    fs.writeFileSync(pure.file, lines("Alpha beta", "Gamma."));
+    assert.match(
+      run(["check", pure.file, "--orig", porig]).stdout,
+      /changed tokens: 1 of 5 \(20\.0%\) on 1 lines\n {2}L1 −1 \+0\n$/,
     );
     const many = fixture(
       "q.md",
@@ -1673,5 +1681,89 @@ describe("edge cases", () => {
         "changed tokens: 0 of 4 (0.0%) on 0 lines",
       ),
     );
+  });
+});
+
+describe("log", () => {
+  const row = (extra = {}) =>
+    JSON.stringify({
+      date: "2026-11-29",
+      post: "a-note",
+      item: "punctuation L3–L4",
+      pick: "applied A",
+      answer: "Apply A | yes",
+      scores: { top: "A" },
+      ...extra,
+    });
+
+  it("creates the log from its template, then appends and bumps updated", () => {
+    const file = path.join(tmp(), "nested", "decisions.md");
+    const first = run(["log", file], { input: row() });
+    assert.equal(first.code, 0, first.stderr);
+    assert.match(first.stdout, /^created /);
+    const second = run(["log", file], {
+      input: row({
+        date: "2026-11-30",
+        answer: "Keep\nit",
+        pick: "kept",
+        scores: null,
+      }),
+    });
+    assert.equal(second.code, 0, second.stderr);
+    assert.match(second.stdout, /^appended /);
+    const text = fs.readFileSync(file, "utf8");
+    assert.match(text, /^id: proofreader-decisions$/m);
+    assert.match(text, /^skill: blog-proofreader$/m);
+    assert.match(text, /^updated: 2026-11-30$/m);
+    assert.ok(
+      text.includes(
+        '| 2026-11-29 | a-note | punctuation L3–L4 | applied A | "Apply A \\| yes" | {"top":"A"} |\n',
+      ),
+    );
+    assert.ok(
+      text.includes(
+        '| 2026-11-30 | a-note | punctuation L3–L4 | kept | "Keep it" | none |\n',
+      ),
+    );
+  });
+
+  it("keeps string scores and adds a missing final newline", () => {
+    const { file } = fixture(
+      "d.md",
+      "updated: 2026-01-01\n| Date | Post | Item | Pick | Answer | scores |\n| --- | --- | --- | --- | --- | --- |",
+    );
+    const r = run(["log", file], { input: row({ scores: "raw" }) });
+    assert.equal(r.code, 0, r.stderr);
+    const text = fs.readFileSync(file, "utf8");
+    assert.match(text, /\| --- \|\n\| 2026-11-29 .* \| raw \|\n$/);
+    assert.match(text, /^updated: 2026-11-29$/m);
+  });
+
+  it("rejects bad rows and foreign files with exit 1", () => {
+    const dir = tmp();
+    const file = path.join(dir, "d.md");
+    for (const [input, rx] of [
+      ["{", /row JSON on stdin/],
+      ["[]", /expected one object/],
+      ["null", /expected one object/],
+      [row({ post: " " }), /missing post/],
+      [row({ answer: 3 }), /missing answer/],
+      [row({ date: "2026-02-30" }), /date must be YYYY-MM-DD/],
+    ]) {
+      const r = run(["log", file], { input });
+      assert.equal(r.code, 1, input);
+      assert.match(r.stderr, rx);
+    }
+    assert.equal(fs.existsSync(file), false);
+    const { file: other } = fixture("other.md", "hello\n");
+    const r = run(["log", other], { input: row() });
+    assert.equal(r.code, 1);
+    assert.match(r.stderr, /not a decisions log/);
+  });
+
+  it("needs a target path", () => {
+    const r = run(["log"]);
+    assert.equal(r.code, 2);
+    assert.match(r.stderr, /log: missing <post>/);
   });
 });
