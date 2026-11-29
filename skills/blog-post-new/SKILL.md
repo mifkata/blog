@@ -27,11 +27,11 @@ BOUNDARY: notes → `blog-note-new` · editing existing posts → author, `blog-
 
 ## Mode
 
-| Mode                      | Behavior                                                                                         |
-| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| Mode | Behavior |
+| --- | --- |
 | Planning (writes blocked) | P0–P1; plan = `### src/content/blog/<YYYY>/<MM>/<slug>.mdx` with dry-run JSON; approved → P2–P4. |
-| Normal                    | P0–P4.                                                                                           |
-| Non-interactive           | Title + description given → P1–P4 without confirmation; missing → halt, final reply names it.    |
+| Normal | P0–P4. |
+| Non-interactive | Title + description given → P1–P4 without confirmation; missing → halt, final reply names it. |
 
 ## Procedure
 
@@ -43,8 +43,8 @@ BOUNDARY: notes → `blog-note-new` · editing existing posts → author, `blog-
 
 ## Commands
 
-| Command                                                                   | Exit                                                                                                                                                 |
-| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Command | Exit |
+| --- | --- |
 | `<new> --title "<t>" --description "<d>" [--date <ISO date>] [--dry-run]` | 0 done (JSON `action` `plan` \| `created`, `title`, `description`, `slug`, `path`, `url`, `next[]`) · 1 post exists \| placeholder missing · 2 usage |
 
 ## IDs

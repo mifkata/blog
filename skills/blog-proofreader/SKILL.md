@@ -20,16 +20,16 @@ BOUNDARY: structure, flow, clarity, redundancy, voice, components, synopsis → 
 
 ## References
 
-| File                                                      | Load                                                                                                          |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `references/checks.md`                                    | P3: categories, codes, obvious vs judgment, minimal-fix options, do-not-flag, convention keys, language notes |
-| `scripts/query.mjs`, `scripts/register.mjs`               | P1, P3, P7: style-sheet reads, writes (principle 21)                                                          |
-| `scripts/rubric.mjs`, `assets/rubrics/option-choice.json` | every option recommended \| picked (R14)                                                                      |
+| File | Load |
+| --- | --- |
+| `references/checks.md` | P3: categories, codes, obvious vs judgment, minimal-fix options, do-not-flag, convention keys, language notes |
+| `scripts/query.mjs`, `scripts/register.mjs` | P1, P3, P7: style-sheet reads, writes (principle 21) |
+| `scripts/rubric.mjs`, `assets/rubrics/option-choice.json` | every option recommended \| picked (R14) |
 
 ## Autonomy
 
-| Without confirmation                                                        | After user's pick                                                                                     | Never                                                                                                   |
-| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Without confirmation | After user's pick | Never |
+| --- | --- | --- |
 | Read posts, notes, schema, style sheet · `PS scan\|show\|diff\|snap\|check` | `PS apply`, `PS stamp` · style sheet create (`register.mjs set .`) \| upsert · decision rows appended | Sibling posts, unnamed components, schema, config, git · any file but target, style sheet, decision log |
 
 ## Rules
@@ -52,11 +52,11 @@ BOUNDARY: structure, flow, clarity, redundancy, voice, components, synopsis → 
 
 ## Mode
 
-| Mode                      | Behavior                                                                                                                                                                                                                                                                                                                    |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mode | Behavior |
+| --- | --- |
 | Planning (writes blocked) | P0–P4 read-only (`snap` skipped). Plan = every batch, judgment item per § Question format + `### docs/blog-proofreader/style-sheet.json` (`register.mjs` commands) + `### docs/blog-proofreader/decisions.md` (rows, `stamp` line); picks via question tool. Approved → `snap`, `apply` picked IDs, P6–P7 exactly as shown. |
-| Normal                    | P0–P7.                                                                                                                                                                                                                                                                                                                      |
-| Non-interactive           | No arg → halt, final reply lists P0 candidates. Else nothing written (R5); final reply = full queue (batches with diffs, judgment options, open convention questions, counts).                                                                                                                                              |
+| Normal | P0–P7. |
+| Non-interactive | No arg → halt, final reply lists P0 candidates. Else nothing written (R5); final reply = full queue (batches with diffs, judgment options, open convention questions, counts). |
 
 Re-run: style sheet + file state define what is left.
 
@@ -112,15 +112,15 @@ Judgment:
 
 ## Commands
 
-| Command                                                                                                                | Step                                                                                             |
-| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `PS scan <target> --blog-dir src/content/<collection> [--json]`                                                        | P2                                                                                               |
-| `PS show <target> --around L,… \| --para L \| --section L \| --lines A-B [--mark A-B] [--context N]`                   | context blocks                                                                                   |
-| `PS diff <target> < fixes.json` · `PS apply <target> [--ids ID,…] < fixes.json`                                        | P3, displays · picks (all-or-nothing)                                                            |
-| `PS snap <target>` · `PS check <target> --orig <orig>`                                                                 | P2 · P7                                                                                          |
-| `PS stamp <target> --date YYYY-MM-DD [--field <name>]`                                                                 | § updatedDate                                                                                    |
+| Command | Step |
+| --- | --- |
+| `PS scan <target> --blog-dir src/content/<collection> [--json]` | P2 |
+| `PS show <target> --around L,… \| --para L \| --section L \| --lines A-B [--mark A-B] [--context N]` | context blocks |
+| `PS diff <target> < fixes.json` · `PS apply <target> [--ids ID,…] < fixes.json` | P3, displays · picks (all-or-nothing) |
+| `PS snap <target>` · `PS check <target> --orig <orig>` | P2 · P7 |
+| `PS stamp <target> --date YYYY-MM-DD [--field <name>]` | § updatedDate |
 | `node <skill-dir>/scripts/query.mjs docs/blog-proofreader/style-sheet.json <conventions\|words\|exceptions> --where …` | R8: `key=<key> lang=<lang>`, else `lang=any`; words `--where lang=<lang> --where lang=any --any` |
-| `node <skill-dir>/scripts/register.mjs docs/blog-proofreader/style-sheet.json set\|upsert …`                           | P7                                                                                               |
+| `node <skill-dir>/scripts/register.mjs docs/blog-proofreader/style-sheet.json set\|upsert …` | P7 |
 
 ```bash
 PS diff src/content/notes/<slug>.mdx <<'EOF'
@@ -155,37 +155,10 @@ docs/blog-proofreader/decisions.md scored decisions (R15, same consent)
 
 ```json
 {
-  "id": "style-sheet",
-  "status": "active",
-  "skill": "blog-proofreader",
-  "updated": "YYYY-MM-DD",
-  "conventions": [
-    {
-      "id": "variant:en",
-      "key": "variant",
-      "lang": "en",
-      "value": "US",
-      "src": "convention 9/10 posts"
-    }
-  ],
-  "words": [
-    {
-      "id": "gonna:en",
-      "word": "gonna",
-      "lang": "en",
-      "note": "slang, keep",
-      "src": "answer 2026-10-12: \"keep it\""
-    }
-  ],
-  "exceptions": [
-    {
-      "id": "cache-story:Usually mine.",
-      "post": "cache-story",
-      "text": "Usually mine.",
-      "code": "FRAG",
-      "src": "answer 2026-10-12: \"Keep as is\""
-    }
-  ]
+  "id": "style-sheet", "status": "active", "skill": "blog-proofreader", "updated": "YYYY-MM-DD",
+  "conventions": [{"id": "variant:en", "key": "variant", "lang": "en", "value": "US", "src": "convention 9/10 posts"}],
+  "words": [{"id": "gonna:en", "word": "gonna", "lang": "en", "note": "slang, keep", "src": "answer 2026-10-12: \"keep it\""}],
+  "exceptions": [{"id": "cache-story:Usually mine.", "post": "cache-story", "text": "Usually mine.", "code": "FRAG", "src": "answer 2026-10-12: \"Keep as is\""}]
 }
 ```
 
@@ -202,11 +175,10 @@ kind: decisions
 skill: blog-proofreader
 updated: YYYY-MM-DD
 ---
-
 # Proofreader decisions
 
-| Date         | Post   | Item                 | Pick                          | Answer       | scores                                           |
-| ------------ | ------ | -------------------- | ----------------------------- | ------------ | ------------------------------------------------ |
+| Date | Post | Item | Pick | Answer | scores |
+| --- | --- | --- | --- | --- | --- |
 | <YYYY-MM-DD> | <slug> | <category> L<a>–L<b> | applied A\|B · skipped · kept | "<verbatim>" | <rubric.mjs score output, one-line JSON \| none> |
 ```
 

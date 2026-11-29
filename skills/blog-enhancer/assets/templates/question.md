@@ -6,7 +6,6 @@ blocks: [<EN ids>]
 scores: <rubric.mjs score output, one-line JSON | null>
 date: <YYYY-MM-DD>
 ---
-
 question: <one question>
 options: [<a>, <b>]
 suggestion: <non-binding, optional>

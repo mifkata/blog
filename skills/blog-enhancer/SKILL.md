@@ -20,20 +20,20 @@ BOUNDARY: inserts only; runs before `blog-proofreader`. Rewrites, cuts, reorders
 
 ## References
 
-| File                                                         | Load at                                  | Holds                                                                         |
-| ------------------------------------------------------------ | ---------------------------------------- | ----------------------------------------------------------------------------- |
-| `references/catalog.md`                                      | P2–P3                                    | discovery, purpose, pattern per element, catalog batch                        |
-| `references/research.md`                                     | P6–P7                                    | lenses per kind, sources, version drift, link and code verification, safe run |
-| `scripts/query.mjs`                                          | P1, P5                                   | style sheet, `docs/blog-enhancer/register.json` reads (principle 21)          |
-| `scripts/rubric.mjs`, `assets/rubrics/option-choice.json`    | every option recommended \| picked (R18) |                                                                               |
-| `assets/templates/{element,proposal,question,house-rule}.md` | P3, P7, R15                              | record templates (§ Templates)                                                |
+| File | Load at | Holds |
+| --- | --- | --- |
+| `references/catalog.md` | P2–P3 | discovery, purpose, pattern per element, catalog batch |
+| `references/research.md` | P6–P7 | lenses per kind, sources, version drift, link and code verification, safe run |
+| `scripts/query.mjs` | P1, P5 | style sheet, `docs/blog-enhancer/register.json` reads (principle 21) |
+| `scripts/rubric.mjs`, `assets/rubrics/option-choice.json` | every option recommended \| picked (R18) | |
+| `assets/templates/{element,proposal,question,house-rule}.md` | P3, P7, R15 | record templates (§ Templates) |
 
 ## Autonomy
 
-| Without confirmation                                                                                                                                                           | Never                                                                                                                                                                |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Read project; `git status --porcelain` · web search, fetch, read-only `gh` · `docs/blog-enhancer/` writes (`register.json`, `index.md` via `index`) · samples in temp dir (R6) | Existing line changed beyond R1 · unpicked insertion \| variant                                                                                                      |
-| After pick: insertion, import names, `updatedDate` (R13)                                                                                                                       | Edit siblings, components, stories, schema, config, root `.gitignore`, package files · installs · writes outside temp dir · credentials · git writes · binary assets |
+| Without confirmation | Never |
+| --- | --- |
+| Read project; `git status --porcelain` · web search, fetch, read-only `gh` · `docs/blog-enhancer/` writes (`register.json`, `index.md` via `index`) · samples in temp dir (R6) | Existing line changed beyond R1 · unpicked insertion \| variant |
+| After pick: insertion, import names, `updatedDate` (R13) | Edit siblings, components, stories, schema, config, root `.gitignore`, package files · installs · writes outside temp dir · credentials · git writes · binary assets |
 
 ## Rules
 
@@ -58,11 +58,11 @@ BOUNDARY: inserts only; runs before `blog-proofreader`. Rewrites, cuts, reorders
 
 ## Mode
 
-| Mode                      | Behavior                                                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mode | Behavior |
+| --- | --- |
 | Planning (writes blocked) | P0–P9 without writes (`index --print`), picks collected. Plan: `### <target path>` (picked insertions: anchor + final text, `updatedDate`) · `### docs/blog-enhancer/<path>` per record + `.gitignore`. Approved → exactly that, P10–P13. |
-| Normal                    | All steps; records without confirmation, target changes only for picks.                                                                                                                                                                   |
-| Non-interactive           | P0–P7 records only, then `index`: new elements `draft`, proposals `proposed`, questions `open`; target untouched. No target → nothing written, final reply lists P0 candidates (`blog-enhancer <path>` each).                             |
+| Normal | All steps; records without confirmation, target changes only for picks. |
+| Non-interactive | P0–P7 records only, then `index`: new elements `draft`, proposals `proposed`, questions `open`; target untouched. No target → nothing written, final reply lists P0 candidates (`blog-enhancer <path>` each). |
 
 Asking: question tool, else numbered questions, lettered options, wait. ≤4 questions per call; recommended first `(recommended)`; context line naming EN | EQ | HR | element ID; each question: what is decided, why now, what it blocks; each option: change, cost, unblocks; EQ options from its `options`. Batches per § Batch.
 
@@ -85,17 +85,17 @@ Asking: question tool, else numbered questions, lettered options, wait. ≤4 que
 
 ## Kinds
 
-| Kind       | Adds                                                   | Gain                      | Element                          |
-| ---------- | ------------------------------------------------------ | ------------------------- | -------------------------------- |
-| `warning`  | gotcha, breaking change, security                      | data-loss risk, cost trap | prevents a mistake               | callout, warning style |
-| `tip`      | shortcut, better option, flag                          | setting usable now        | saves a lookup                   | callout, tip style     |
-| `note`     | assumed context: version, platform, limit, definition  | deepens                   | callout, note style              |
-| `code`     | command, config, snippet prose describes, not shown    | saves a lookup            | code fence + wrapper per pattern |
-| `caption`  | file name above an existing code block the prose names | saves a lookup            | caption syntax                   |
-| `link`     | primary source on first mention                        | saves a lookup            | inline link markup               |
-| `card`     | rich card for a repository                             | page a section leans on   | saves a lookup                   | card element           |
-| `embed`    | discussion, demo, video with substance                 | deepens                   | embed element                    |
-| `internal` | own published post explaining what the passage assumes | deepens                   | inline link                      | note callout           |
+| Kind | Adds | Gain | Element |
+| --- | --- | --- | --- |
+| `warning` | gotcha, breaking change, security | data-loss risk, cost trap | prevents a mistake | callout, warning style |
+| `tip` | shortcut, better option, flag | setting usable now | saves a lookup | callout, tip style |
+| `note` | assumed context: version, platform, limit, definition | deepens | callout, note style |
+| `code` | command, config, snippet prose describes, not shown | saves a lookup | code fence + wrapper per pattern |
+| `caption` | file name above an existing code block the prose names | saves a lookup | caption syntax |
+| `link` | primary source on first mention | saves a lookup | inline link markup |
+| `card` | rich card for a repository | page a section leans on | saves a lookup | card element |
+| `embed` | discussion, demo, video with substance | deepens | embed element |
+| `internal` | own published post explaining what the passage assumes | deepens | inline link | note callout |
 
 Non-exhaustive — elements confirmed in P3 may add kinds.
 

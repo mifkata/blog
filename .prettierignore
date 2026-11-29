@@ -6,7 +6,10 @@ pnpm-lock.yaml
 storybook-static
 worktrees
 .beads
-.blog-enhancer
 public/archive
 CLAUDE.md
 AGENTS.md
+skills/**/*.md
+skills/*/scripts/query.mjs
+skills/*/scripts/register.mjs
+skills/*/scripts/rubric.mjs

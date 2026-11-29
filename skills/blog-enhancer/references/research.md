@@ -6,16 +6,16 @@ Finding, verifying enhancements per section, P6–P7. Kinds, gains, R5–R12 in 
 
 Per in-scope section top→bottom; finding → proposal only if it passes R5–R9.
 
-| Lens                    | Look for                                                                                             | Kinds                                                                                            |
-| ----------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Entities                | tools, libraries, services, specs, commands, people, organizations in prose; `post` § unlinked terms | `link` first mention; `card` when a section is about it and siblings card such                   |
-| Version drift           | tools, APIs whose behavior the target shows; releases after its date (and `updatedDate`)             | `warning` (breaking, rename, deprecation, removed flag), `note` (new option changing the advice) |
-| Gotchas                 | issues, FAQ, troubleshooting for recommended commands, setups                                        | `warning`, `tip`                                                                                 |
-| Procedures without code | prose describing a command, config, snippet the reader must reconstruct                              | `code`                                                                                           |
-| Code present            | file named above an uncaptioned block; platform-specific commands                                    | `caption`, `note`                                                                                |
-| Assumptions             | assumed concepts, prerequisites; own posts explaining them                                           | `internal`, `note`                                                                               |
-| Claims                  | numbers, benchmarks, quotes, "X supports Y" unsourced                                                | `link`; contradicted → `upstream: author` (R10)                                                  |
-| Discussions             | maintainer answers, benchmarks, demos with substance                                                 | `embed`, `card`                                                                                  |
+| Lens | Look for | Kinds |
+| --- | --- | --- |
+| Entities | tools, libraries, services, specs, commands, people, organizations in prose; `post` § unlinked terms | `link` first mention; `card` when a section is about it and siblings card such |
+| Version drift | tools, APIs whose behavior the target shows; releases after its date (and `updatedDate`) | `warning` (breaking, rename, deprecation, removed flag), `note` (new option changing the advice) |
+| Gotchas | issues, FAQ, troubleshooting for recommended commands, setups | `warning`, `tip` |
+| Procedures without code | prose describing a command, config, snippet the reader must reconstruct | `code` |
+| Code present | file named above an uncaptioned block; platform-specific commands | `caption`, `note` |
+| Assumptions | assumed concepts, prerequisites; own posts explaining them | `internal`, `note` |
+| Claims | numbers, benchmarks, quotes, "X supports Y" unsourced | `link`; contradicted → `upstream: author` (R10) |
+| Discussions | maintainer answers, benchmarks, demos with substance | `embed`, `card` |
 
 Non-exhaustive — derive others. Nothing worth adding → coverage line, never filler.
 

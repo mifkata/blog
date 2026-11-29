@@ -28,11 +28,11 @@ BOUNDARY: long-form posts → `blog-post-new` · editing existing notes → auth
 
 ## Mode
 
-| Mode                      | Behavior                                                                            |
-| ------------------------- | ----------------------------------------------------------------------------------- |
+| Mode | Behavior |
+| --- | --- |
 | Planning (writes blocked) | P0–P1; plan = `### src/content/notes/<id>.mdx` with dry-run JSON; approved → P2–P4. |
-| Normal                    | P0–P4.                                                                              |
-| Non-interactive           | Title given → P1–P4; missing → halt, final reply names it.                          |
+| Normal | P0–P4. |
+| Non-interactive | Title given → P1–P4; missing → halt, final reply names it. |
 
 ## Procedure
 
@@ -44,8 +44,8 @@ BOUNDARY: long-form posts → `blog-post-new` · editing existing notes → auth
 
 ## Commands
 
-| Command                                                                                      | Exit                                                                                                                                              |
-| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Command | Exit |
+| --- | --- |
 | `<new> --title "<t>" [--date YYYY-MM-DD] [--tag <tag>]… [--body-file <path\|->] [--dry-run]` | 0 done (JSON `action` `plan` \| `created`, `title`, `date`, `tags`, `slug`, `path`, `url`, `next[]`) · 1 note exists \| body unreadable · 2 usage |
 
 ## IDs

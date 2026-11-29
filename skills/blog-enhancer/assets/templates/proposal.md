@@ -20,24 +20,19 @@ house_rules: [<HR ids applied>]
 date: <YYYY-MM-DD>
 answer: "<verbatim user answer>"
 ---
-
 ## Serves
-
 L<a>–<b> · <gain> · <one line>
 
 ## Insert a
-
 ```mdx
 <final text; inline links: `now:` and `new:` lines>
 ```
 
 ## Insert b
-
 ```mdx
 <final text without the source link>
 ```
 
 ## Evidence
-
 - <url> (fetched <date>): "<quote ≤25 words>" | <what the page shows>
 - run: `<command>` → exit <n>; <≤5 output lines>

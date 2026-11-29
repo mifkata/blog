@@ -42,12 +42,12 @@ The slash form is how Claude Code starts a skill; other runtimes start it by nam
 
 The agent proposes additions one section at a time, each with the exact text and its source; you pick which to apply. It sets `updatedDate` on published posts. Run it before [`blog-proofreader`](../blog-proofreader/README.md) so the added text is proofread too.
 
-| Argument            | Effect                                                               |
-| ------------------- | -------------------------------------------------------------------- |
-| `kinds:<kind,…>`    | Only these kinds of additions.                                       |
-| `section:<heading>` | Only this section.                                                   |
-| `limit:<n>`         | At most `n` proposals per target; the rest are kept for a later run. |
-| `catalog`           | Only refresh the catalog of blog elements.                           |
+| Argument | Effect |
+|---|---|
+| `kinds:<kind,…>` | Only these kinds of additions. |
+| `section:<heading>` | Only this section. |
+| `limit:<n>` | At most `n` proposals per target; the rest are kept for a later run. |
+| `catalog` | Only refresh the catalog of blog elements. |
 
 Records stay in `docs/blog-enhancer/`, which is gitignored. To run the helper script by hand, use `node skills/blog-enhancer/scripts/enhance.mjs` with `posts` or `elements` and one or more content folders:
 
