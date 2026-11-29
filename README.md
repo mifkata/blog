@@ -13,9 +13,23 @@ Source for mifkata.com, a personal blog of long-form posts and short notes, buil
 
 ## 📦 Requirements
 
-- [make](https://www.gnu.org/software/make/), preinstalled on macOS and Linux; on Windows, use [WSL](https://learn.microsoft.com/en-us/windows/wsl/install)
-- [mise](https://mise.jdx.dev/getting-started.html), which installs the Node.js version pinned in [`mise.toml`](mise.toml)
-- [pnpm](https://pnpm.io/installation) 10.34.5+
+- [make](https://www.gnu.org/software/make/)
+- [mise](https://mise.jdx.dev/getting-started.html)
+
+  ```sh
+  curl -fsSL https://mise.run | sh
+  echo 'eval "$(~/.local/bin/mise activate zsh)"' >> "${ZDOTDIR:-$HOME}/.zshrc"
+  ```
+
+- [pnpm](https://pnpm.io/installation) 12.9.1+
+
+  ```sh
+  curl -fsSL https://get.pnpm.io/install.sh | sh -
+  ```
+
+- Node.js 22.23.4+, installed by `make setup`
+- Lefthook 2.2.2+, installed by `make setup`
+- yq 4.54.1+, installed by `make setup`
 
 ## 🔧 Installation
 

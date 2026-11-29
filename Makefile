@@ -8,6 +8,11 @@ help: ## list the targets
 .PHONY: install
 install: ## install the pinned tools
 	mise install
+	mise run install
+
+.PHONY: setup
+setup: install ## install the pinned tools, the app dependencies and the git hooks (the one setup step)
+	@git config core.hooksPath >/dev/null || mise x -- lefthook install
 
 .PHONY: fix
 fix: ## fix the files in FILES

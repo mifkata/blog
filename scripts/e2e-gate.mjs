@@ -1,5 +1,5 @@
 // usage: node scripts/e2e-gate.mjs all | affected | setup | lighthouse
-// all: every spec. affected: the GATE_TARGETS specs when GATE_SCOPE=affected, otherwise no spec.
+// all: every spec. affected: every spec when GATE_SCOPE=all, the GATE_TARGETS specs when GATE_SCOPE=affected, otherwise no spec.
 // setup: the runner's browsers (Playwright) or binary (Cypress). lighthouse: lhci over e2e-gate.json `lighthouse.pages`;
 // an empty list passes without Lighthouse; a page answering anything but 200 without a session fails first.
 // Settings: scripts/e2e-gate.json. A run of specs or Lighthouse first runs the `build` command, when set. A free port is
@@ -202,7 +202,11 @@ const main = async () => {
     mode === "affected" && process.env.GATE_SCOPE === "affected"
       ? words(process.env.GATE_TARGETS)
       : [];
-  if (mode === "affected" && targets.length === 0) {
+  if (
+    mode === "affected" &&
+    process.env.GATE_SCOPE !== "all" &&
+    targets.length === 0
+  ) {
     process.stdout.write("e2e-gate: no affected spec\n");
     return 0;
   }

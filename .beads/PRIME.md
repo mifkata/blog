@@ -34,6 +34,7 @@ Priority `0`–`4` (0 critical, 4 backlog), never words. Every write in this tab
 
 - An `in_progress` bead this session did not claim is another session's, even under the same actor name: never work it; a bead labeled `running` likewise, unless this session is the helper running that step.
 - Never widen a bead's scope silently; never close unverified work.
+- `.beads/issues.jsonl` tracked (`git ls-files --error-unmatch .beads/issues.jsonl` succeeds) → bead state (claim, note, close, handoff) is written before the work commit, which carries the refreshed `issues.jsonl`; never a separate bead-state commit, never left uncommitted; sandboxes and throwaway clones touch no bd; repos that do not track it unchanged.
 - No git commit, push, `bd sync` or Dolt push unless the user or repo grants it; never `bd init`, `bd edit`, `bd delete`, or a raw `bd create`/`update`/`close`.
 - A factory section in `AGENTS.md` governs routed items.
 - skill-fix-handoff installed → `node .agents/skills/skill-fix-handoff/scripts/handoff.mjs check` after the current chain; a fixed one → `skill-installer handoff`.
