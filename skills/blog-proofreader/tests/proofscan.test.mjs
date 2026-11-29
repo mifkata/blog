@@ -1721,9 +1721,7 @@ describe("log", () => {
       ),
     );
     assert.ok(
-      text.includes(
-        '| 2026-11-30 | a-note | punctuation L3–L4 | kept | "Keep it" | none |\n',
-      ),
+      text.includes('| 2026-11-30 | a-note | punctuation L3–L4 | kept | "Keep it" | none |\n'),
     );
   });
 

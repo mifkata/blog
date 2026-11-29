@@ -2093,10 +2093,7 @@ const cmdLog = (a) => {
   let text = exists
     ? fs.readFileSync(a.post, "utf8")
     : `${LOG_HEAD.join("\n").replace("{date}", row.date)}\n`;
-  if (
-    exists &&
-    !text.includes("| Date | Post | Item | Pick | Answer | scores |")
-  )
+  if (exists && !text.includes("| Date | Post | Item | Pick | Answer | scores |"))
     throw new Fail(`${a.post}: not a decisions log (table header missing)`);
   text = text.replace(/^updated: .*$/mu, `updated: ${row.date}`);
   if (!text.endsWith("\n")) text += "\n";

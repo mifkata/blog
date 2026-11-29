@@ -9,7 +9,4 @@ worktrees
 public/archive
 CLAUDE.md
 AGENTS.md
-skills/**/*.md
-skills/*/scripts/query.mjs
-skills/*/scripts/register.mjs
-skills/*/scripts/rubric.mjs
+skills/**
