@@ -48,3 +48,7 @@ sync:
     remote: "git+ssh://git@github.com/mifkata/blog.git"
 prime:
     max-memory-chars: 8000
+
+events-journal-auto-prune: true
+
+events-journal-retain-days: 14
