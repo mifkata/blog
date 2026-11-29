@@ -2,9 +2,10 @@
 // all: every spec. affected: the GATE_TARGETS specs when GATE_SCOPE=affected, otherwise no spec.
 // setup: the runner's browsers (Playwright) or binary (Cypress). lighthouse: lhci over e2e-gate.json `lighthouse.pages`;
 // an empty list passes without Lighthouse; a page answering anything but 200 without a session fails first.
-// Settings: scripts/e2e-gate.json. A free port is exported as E2E_PORT, the origin as E2E_BASE_URL (Cypress also
-// CYPRESS_BASE_URL); the `server` command, when set (and `server.modes` absent or naming the mode), is started on it and
-// stopped afterwards, with every process it spawned. Specs run from this folder with the suite's own runner and config.
+// Settings: scripts/e2e-gate.json. A run of specs or Lighthouse first runs the `build` command, when set. A free port is
+// exported as E2E_PORT, the origin as E2E_BASE_URL (Cypress also CYPRESS_BASE_URL); the `server` command, when set (and
+// `server.modes` absent or naming the mode), is started on it and stopped afterwards, with every process it spawned.
+// Specs run from this folder with the suite's own runner and config.
 import { spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -211,6 +212,12 @@ const main = async () => {
   }
   if (mode === "lighthouse" && !config.server)
     throw new Error("lighthouse needs `server` in scripts/e2e-gate.json");
+  if (config.build) {
+    const built = await track(
+      spawn("sh", ["-c", config.build], { cwd: here, stdio: "inherit" }),
+    );
+    if (built !== 0) return built;
+  }
   const port = await freePort();
   const origin = (config.baseUrl ?? "http://localhost:{port}").replace(
     "{port}",

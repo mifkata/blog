@@ -15,5 +15,6 @@
   "browsers": ["chromium"],
   "lighthouse": {
     "pages": []
-  }
+  },
+  "build": "pnpm run build"
 }
