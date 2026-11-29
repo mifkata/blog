@@ -1,0 +1,10 @@
+[
+  { "path": "/", "lighthouse": true },
+  { "path": "/blog/", "lighthouse": true },
+  { "path": "/blog/2026/", "lighthouse": false },
+  { "path": "/blog/2026/02/the-rise-of-openclaw/", "lighthouse": true },
+  { "path": "/notes/", "lighthouse": true },
+  { "path": "/tags/", "lighthouse": false },
+  { "path": "/tags/astro/", "lighthouse": false },
+  { "path": "/about/", "lighthouse": true }
+]

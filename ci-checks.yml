@@ -10,6 +10,7 @@ checks:
   - { name: lint, run: pnpm run lint }
   - { name: format, run: pnpm run format }
   - { name: storybook, run: pnpm run storybook:build }
+  - { name: pages, run: pnpm run pages:check }
 e2e:
   - { name: build, run: pnpm run build }
   - { name: e2e, run: node scripts/e2e-gate.mjs all }

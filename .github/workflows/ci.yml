@@ -1,6 +1,6 @@
 # Generated from the ci-checks.yml manifests; change a manifest and regenerate, never this file.
 # sources: ci-checks.yml
-# hash: d25d2afe2674f4e4
+# hash: 384de79a5ac5f56b
 name: ci
 on:
   pull_request:
@@ -44,6 +44,8 @@ jobs:
         run: "pnpm run format"
       - name: "storybook"
         run: "pnpm run storybook:build"
+      - name: "pages"
+        run: "pnpm run pages:check"
 
   web-e2e:
     runs-on: ubuntu-latest
