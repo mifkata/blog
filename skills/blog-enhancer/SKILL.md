@@ -10,7 +10,7 @@ license: "Exclusive rights to Andriyan Ivanov. All rights reserved; any use requ
 # blog-enhancer
 
 INPUT: target post `src/content/blog/**/*.{mdx,md}` | note `src/content/notes/**/*.mdx` (written per R1–R2) · schema · imported components, stories · page rendering `Content` · `astro.config.*` plugins · siblings · `docs/blog-proofreader/style-sheet.json` (`blog-proofreader`, read-only) · `docs/blog-enhancer/` · web.
-ARGS: path | slug, repeatable (none → P0 candidates) · `kinds:` only these (§ Kinds) · `section:` only these · `limit:N` proposals per target (R17) · `catalog` → catalog refresh only.
+ARGS: path | slug, repeatable (none → P0 candidates) · `kinds:` only these (§ Kinds) · `section:` only these · `limit:N` proposals per target (R17) · `catalog` → catalog only.
 OUTPUT: picked insertions + `updatedDate` (R13) in target · `docs/blog-enhancer/` records · final reply.
 CONSUMER: readers, mixed technical and non-technical · this skill on re-runs (records) · user.
 STANCE: generative, additive; author's text final; every insertion serves a passage the author wrote.
@@ -87,15 +87,15 @@ Asking: question tool, else numbered questions, lettered options, wait. ≤4 que
 
 | Kind | Adds | Gain | Element |
 | --- | --- | --- | --- |
-| `warning` | gotcha, breaking change, security | data-loss risk, cost trap | prevents a mistake | callout, warning style |
-| `tip` | shortcut, better option, flag | setting usable now | saves a lookup | callout, tip style |
+| `warning` | gotcha, breaking change, security | data-loss risk, cost trap \| prevents a mistake | callout, warning style |
+| `tip` | shortcut, better option, flag | setting usable now \| saves a lookup | callout, tip style |
 | `note` | assumed context: version, platform, limit, definition | deepens | callout, note style |
 | `code` | command, config, snippet prose describes, not shown | saves a lookup | code fence + wrapper per pattern |
 | `caption` | file name above an existing code block the prose names | saves a lookup | caption syntax |
 | `link` | primary source on first mention | saves a lookup | inline link markup |
-| `card` | rich card for a repository | page a section leans on | saves a lookup | card element |
+| `card` | rich card for a repository | page a section leans on \| saves a lookup | card element |
 | `embed` | discussion, demo, video with substance | deepens | embed element |
-| `internal` | own published post explaining what the passage assumes | deepens | inline link | note callout |
+| `internal` | own published post explaining what the passage assumes | deepens | inline link \| note callout |
 
 Non-exhaustive — elements confirmed in P3 may add kinds.
 

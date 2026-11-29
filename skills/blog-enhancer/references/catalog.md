@@ -18,11 +18,11 @@ Source, stories, samples read; kinds derived (SKILL.md § Kinds).
 | --- | --- |
 | variants note, info, tip, warning, caution, danger; colours mapped to types | `note`, `tip`, `warning`, one per variant |
 | `url`/`href` prop rendered as rich link (title, stars, description slot) | `card` |
-| third-party URL as iframe | embed script | `embed` |
+| third-party URL as iframe \| embed script | `embed` |
 | wraps slot content around code (wrapping, tabs, file name, copy) | wrapper in `code` pattern |
 | inline element linking a command, package, person | `link` (element instead of markup) |
-| image `src` + caption · `syntax-table` · `syntax-image` | `kinds: []` unless user names assets | a kind |
-| props needing runtime data (entries, dates, object arrays) | route | layout only (series, navigation, TOC, hero, comments, related) | `kinds: []` |
+| image `src` + caption · `syntax-table` · `syntax-image` | `kinds: []` unless user names assets \| a kind |
+| props needing runtime data (entries, dates, object arrays) | route \| layout only (series, navigation, TOC, hero, comments, related) \| `kinds: []` |
 | `syntax-link` · `syntax-code-fence` · `syntax-code-caption` | `link`, `internal` · `code` · `caption` |
 | `syntax-gfm-alert` · `syntax-directive` · `syntax-footnote` | callout kinds · callout kinds · `note` |
 
