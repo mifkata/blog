@@ -13,7 +13,7 @@ Maintained with the `agentsmd-writer` skill and audited by `agentsmd-auditor`: c
 
 ## Skills
 
-- `frontend-astro-builder` owns § Stack; `beads` owns the `beads:skill` block.
+- `frontend-astro-builder` owns § Stack; `beads` owns the `beads:skill` block; `skill-author` owns the `skill-author:local` block.
 
 ## Commands
 
