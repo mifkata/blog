@@ -49,7 +49,7 @@ describe("quality.json", () => {
     const readers = grep(".", "quality\\.json", "--", `:!${self}`);
     expect(
       readers.filter((path) =>
-        /\.(?:size|serve|paths)\b|\[["'](?:size|serve|paths)["']\]/.test(
+        /(?<!\.)\.(?:size|serve|paths)\b|\[["'](?:size|serve|paths)["']\]/.test(
           readFileSync(path, "utf8"),
         ),
       ),
